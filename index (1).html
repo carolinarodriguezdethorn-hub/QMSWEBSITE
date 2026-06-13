@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QMS - Quality Management Solutions | Enterprise Transformation & Operational Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --teal: #14b8a6;
+            --teal-dark: #0f766e;
+            --navy: #1a2b3c;
+            --dark-gray: #2d3e50;
+            --light-bg: #f5f7fa;
+            --white: #ffffff;
+            --text-dark: #1a202c;
+            --text-light: #64748b;
+            --border-light: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.25rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-qms {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: -1px;
+        }
+
+        .logo-separator {
+            width: 3px;
+            height: 1.5rem;
+            background: var(--teal);
+            margin: 0 0.25rem;
+        }
+
+        .logo-company {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-company-name {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--teal);
+        }
+
+        .cta-button {
+            background: var(--teal);
+            color: var(--white);
+            padding: 0.85rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background: var(--teal-dark);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 7rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.85;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: var(--white);
+            padding: 1.1rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1.1rem 2.5rem;
+            border: 2px solid var(--white);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5.5rem 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Expertise Section */
+        .expertise-section {
+            background: linear-gradient(135deg, #f0f9fb 0%, #f5f7fa 100%);
+            padding: 4.5rem 2rem;
+        }
+
+        .expertise-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .expertise-intro h3 {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .expertise-intro p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .expertise-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--teal);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .expertise-card h4 {
+            color: var(--navy);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .expertise-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .expertise-card strong {
+            color: var(--teal);
+            font-weight: 600;
+        }
+
+        .clients-section {
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .clients-section h3 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 2rem;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .client-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+            text-align: center;
+            padding: 1rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(20, 184, 166, 0.15);
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-header h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .product-body {
+            padding: 2.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-body h4 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .product-details {
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-item {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .product-detail-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        .product-pricing {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .product-pricing p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-highlight {
+            font-size: 1.5rem;
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        .product-button {
+            margin-top: auto;
+        }
+
+        /* Services Offered */
+        .services-list {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .services-list h5 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .services-list ul {
+            list-style: none;
+        }
+
+        .services-list li {
+            padding: 0.6rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .services-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .why-item {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .why-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .why-item h4 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .why-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 3.5rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--teal);
+            font-size: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 2rem;
+            }
+
+            .logo-company-name {
+                font-size: 0.5rem;
+            }
+
+            .logo-qms {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a class="logo" onclick="navigateTo('home')">
+                <div class="logo-text">
+                    <div class="logo-qms">qms</div>
+                    <div class="logo-separator"></div>
+                    <div class="logo-company">
+                        <div class="logo-company-name">QUALITY</div>
+                        <div class="logo-company-name">MANAGEMENT</div>
+                        <div class="logo-company-name">SOLUTIONS</div>
+                    </div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a onclick="navigateTo('home')" class="active">Home</a></li>
+                <li><a onclick="navigateTo('consultancy')">Consultancy</a></li>
+                <li><a onclick="navigateTo('elearning')">E-Learning</a></li>
+                <li><a onclick="navigateTo('about')">About</a></li>
+            </ul>
+            <button class="cta-button" onclick="navigateTo('contact')">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <p style="font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 1rem; letter-spacing: 1px; text-transform: uppercase;">Quality Management Solutions</p>
+                <h1>Transform Enterprise Operations Into Competitive Advantage</h1>
+                <p class="hero-subtitle">20+ Years Delivering Results Across Insurance, Banking & Financial Services</p>
+                <p>Expert transformation consulting, operational excellence training, and strategic learning solutions for medium-sized enterprises and corporate organizations.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="navigateTo('consultancy')">Explore Consultancy</button>
+                    <button class="btn-secondary" onclick="navigateTo('elearning')">View Courses</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise & Credibility -->
+        <section class="expertise-section">
+            <div class="container">
+                <div class="expertise-intro">
+                    <h3>Proven Expertise Across Industries</h3>
+                    <p>With over 20 years of experience in operational transformation, process improvement, and strategic change, we've helped leading organizations across banking, insurance, and financial services achieve measurable results.</p>
+                </div>
+
+                <div class="expertise-grid">
+                    <div class="expertise-card">
+                        <h4>📊 Operational Transformation</h4>
+                        <p><strong>20+ years</strong> designing and delivering enterprise transformation initiatives. Expertise in identifying inefficiencies, streamlining processes, and building sustainable operational excellence systems.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h4>🏦 Industry Specialization</h4>
+                        <p>Deep expertise across <strong>Insurance, Banking, Financial Services, Telecoms & Technology</strong>. Understand complex regulatory environments, competitive pressures, and industry-specific operational challenges.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <h4>🤝 Mergers & Acquisitions</h4>
+                        <p>Extensive experience leading organizational integration, operating model design, and change management during complex M&A scenarios and post-merger transformations.</p>
+                    </div>
+                </div>
+
+                <div class="clients-section">
+                    <h3>Trusted By Leading Organizations</h3>
+                    <div class="clients-grid">
+                        <div class="client-logo">Munich Re</div>
+                        <div class="client-logo">Lloyd's of London</div>
+                        <div class="client-logo">Willis Towers Watson</div>
+                        <div class="client-logo">Howden Group</div>
+                        <div class="client-logo">Everest</div>
+                        <div class="client-logo">Assured Partners</div>
+                        <div class="client-logo">Wakam</div>
+                        <div class="client-logo">Apollo</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Overview -->
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>What We Offer</h2>
+                    <p>Three distinct solutions to drive your organization forward</p>
+                </div>
+
+                <div class="products-grid">
+                    <!-- Consultancy Card -->
+                    <div class="product-card" onclick="navigateTo('consultancy')">
+                        <div class="product-header">
+                            <div class="product-icon">💼</div>
+                            <h3>Professional Consultancy</h3>
+                            <p>Expert guidance tailored to your business</p>
+                        </div>
+                        <div class="product-body">
+                            <h4>Engagement Options</h4>
+                            <div class="product-details">
+                                <div class="product-detail-item">On-Site Consulting</div>
+                                <div class="product-detail-item">Online & Virtual Sessions</div>
+                                <div class="product-detail-item">Hybrid Delivery Models</div>
+                                <div class="product-detail-item">Statement of Work</div>
+                            </div>
+                            <div class="product-pricing">
+                                <p>Minimum engagement: £1,000</p>
+                                <p class="price-highlight">£700 - £3,000/day</p>
+                                <p style="font-size: 0.85rem; font-style: italic;">Based on scope, duration & location</p>
+                            </div>
+                            <button class="btn-primary product-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- E-Learning Courses Card -->
+                    <div class="product-card" onclick="navigateTo('elearning')">
+                        <div class="product-header">
+                            <div class="product-icon">🎓</div>
+                            <h3>E-Learning Courses</h3>
+                            <p>Self-paced professional development</p>
+                        </div>
+                        <div class="product-body">
+                            <h4>Available Courses</h4>
+                            <div class="product-details">
+                                <div class="product-detail-item">Lean Six Sigma Black Belt</div>
+                                <div class="product-detail-item">Lean Six Sigma Green Belt</div>
+                                <div class="product-detail-item">Operational Excellence</div>
+                                <div class="product-detail-item">Strategic Skills for Business Analysts</div>
+                            </div>
+                            <div class="product-pricing">
+                                <p>Flexible pricing</p>
+                                <p class="price-highlight">Per Course Pricing</p>
+                                <p style="font-size: 0.85rem; font-style: italic;">Contact for detailed pricing & bundles</p>
+                            </div>
+                            <button class="btn-primary product-button">Explore Courses</button>
+                        </div>
+                    </div>
+
+                    <!-- Case Studies Card -->
+                    <div class="product-card" onclick="navigateTo('elearning')">
+                        <div class="product-header">
+                            <div class="product-icon">📚</div>
+                            <h3>E-Learning Case Studies</h3>
+                            <p>Real-world transformation stories</p>
+                        </div>
+                        <div class="product-body">
+                            <h4>Supporting Resources</h4>
+                            <div class="product-details">
+                                <div class="product-detail-item">Industry-specific case studies</div>
+                                <div class="product-detail-item">Real transformation outcomes</div>
+                                <div class="product-detail-item">Practical methodologies</div>
+                                <div class="product-detail-item">Downloadable resources</div>
+                            </div>
+                            <div class="product-pricing">
+                                <p>Standalone or bundled</p>
+                                <p class="price-highlight">Flexible Options</p>
+                                <p style="font-size: 0.85rem; font-style: italic;">Available with course packages</p>
+                            </div>
+                            <button class="btn-primary product-button">View Resources</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Ready to Transform Your Business?</h3>
+                    <p>Let's discuss how our expertise can help your organization achieve operational excellence and sustainable growth.</p>
+                    <button class="btn-primary" onclick="navigateTo('contact')">Schedule a Consultation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose QMS -->
+        <section class="section-dark" style="background: var(--light-bg);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose QMS</h2>
+                    <p>What sets us apart from other consulting firms</p>
+                </div>
+
+                <div class="why-choose">
+                    <div class="why-item">
+                        <div class="why-icon">✓</div>
+                        <h4>Proven Track Record</h4>
+                        <p>20+ years of successful transformations across insurance, banking, and financial services with measurable ROI.</p>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">✓</div>
+                        <h4>Industry Expertise</h4>
+                        <p>Deep understanding of complex regulatory environments, operational challenges, and industry-specific best practices.</p>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">✓</div>
+                        <h4>Practical Solutions</h4>
+                        <p>We deliver implementable strategies that work in the real world, not theoretical frameworks disconnected from reality.</p>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">✓</div>
+                        <h4>Flexible Delivery</h4>
+                        <p>Choose from on-site consulting, online sessions, hybrid delivery, or self-paced e-learning courses—whatever fits your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONSULTANCY PAGE -->
+    <div id="consultancy" class="page">
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Professional Consultancy Services</h2>
+                    <p>Expert transformation guidance delivered through Statement of Work engagements</p>
+                </div>
+
+                <div style="max-width: 900px; margin: 0 auto 3rem;">
+                    <div style="background: var(--light-bg); padding: 2.5rem; border-radius: 8px; border-left: 4px solid var(--teal);">
+                        <h3 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.5rem;">Who This Is For</h3>
+                        <p style="color: var(--text-dark); line-height: 1.8; font-size: 1.05rem;"><strong>Medium-sized enterprises and corporate organizations</strong> seeking expert guidance on operational transformation, process improvement, strategic planning, or change management. We work with leadership teams who are committed to achieving measurable business outcomes.</p>
+                    </div>
+                </div>
+
+                <div class="products-grid" style="margin-bottom: 3rem;">
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">🏢</div>
+                            <h3>On-Site Consulting</h3>
+                            <p>On your premises with your team</p>
+                        </div>
+                        <div class="product-body">
+                            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Hands-on engagement where we work embedded within your organization, conducting workshops, facilitating change, and implementing solutions directly with your teams.</p>
+                            <div class="services-list">
+                                <h5>Includes:</h5>
+                                <ul>
+                                    <li>Initial assessment & diagnostics</li>
+                                    <li>Workshop facilitation</li>
+                                    <li>Hands-on implementation support</li>
+                                    <li>Team coaching & capability building</li>
+                                    <li>Daily rate engagement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">💻</div>
+                            <h3>Online Consulting</h3>
+                            <p>Virtual sessions from anywhere</p>
+                        </div>
+                        <div class="product-body">
+                            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Remote consulting via video conferencing, perfect for businesses seeking expert guidance without requiring on-site presence or for distributed teams.</p>
+                            <div class="services-list">
+                                <h5>Includes:</h5>
+                                <ul>
+                                    <li>Virtual consultation sessions</li>
+                                    <li>Online workshop delivery</li>
+                                    <li>Remote problem-solving</li>
+                                    <li>Documentation & deliverables</li>
+                                    <li>Flexible scheduling</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">🔀</div>
+                            <h3>Hybrid Engagement</h3>
+                            <p>Combination of on-site & online</p>
+                        </div>
+                        <div class="product-body">
+                            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Blended approach combining on-site intensive sessions with ongoing remote support, optimizing both impact and efficiency.</p>
+                            <div class="services-list">
+                                <h5>Includes:</h5>
+                                <ul>
+                                    <li>Initial on-site workshops</li>
+                                    <li>Ongoing virtual coaching</li>
+                                    <li>Follow-up site visits</li>
+                                    <li>Real-time support & guidance</li>
+                                    <li>Customizable schedule</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 3rem; border-radius: 8px; margin-bottom: 3rem;">
+                    <h3 style="color: var(--navy); margin-bottom: 2rem; font-size: 1.6rem;">Engagement Pricing</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--teal); margin-bottom: 0.5rem;">Minimum Engagement</h4>
+                            <p style="font-size: 1.5rem; color: var(--navy); font-weight: 700; margin-bottom: 0.5rem;">£1,000</p>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Project-based or initial consultation</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--teal); margin-bottom: 0.5rem;">Daily Rate</h4>
+                            <p style="font-size: 1.5rem; color: var(--navy); font-weight: 700; margin-bottom: 0.5rem;">£700 - £3,000</p>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Based on scope, duration & location</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--teal); margin-bottom: 0.5rem;">Custom Packages</h4>
+                            <p style="font-size: 1.2rem; color: var(--navy); font-weight: 700; margin-bottom: 0.5rem;">Bespoke Solutions</p>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Contact for tailored pricing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Ready to Engage?</h3>
+                    <p>Let's discuss your transformation objectives and create a customized engagement plan.</p>
+                    <button class="btn-primary" onclick="navigateTo('contact')">Request a Proposal</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- E-LEARNING PAGE -->
+    <div id="elearning" class="page">
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>E-Learning & Professional Development</h2>
+                    <p>Self-paced courses and premium case studies designed for continuous professional growth</p>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 3rem; border-bottom: 2px solid var(--border-light);">
+                    <button class="tab-button active" onclick="switchTab('case-studies-tab')" style="padding: 1rem 2rem; background: none; border: none; font-size: 1.1rem; font-weight: 600; color: var(--navy); cursor: pointer; border-bottom: 3px solid var(--teal); margin-bottom: -2px;">
+                        📚 Case Studies Shop
+                    </button>
+                    <button class="tab-button" onclick="switchTab('courses-tab')" style="padding: 1rem 2rem; background: none; border: none; font-size: 1.1rem; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.3s;">
+                        🎓 E-Learning Courses
+                    </button>
+                </div>
+
+                <!-- CASE STUDIES TAB -->
+                <div id="case-studies-tab" class="tab-content active">
+                    <div style="margin-bottom: 3rem; padding: 2rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--teal);">
+                        <h3 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.5rem;">Premium Case Studies</h3>
+                        <p style="color: var(--text-dark); line-height: 1.8; font-size: 1.05rem;">Real-world transformation stories with practical frameworks you can apply immediately. Each case study includes detailed documentation and supporting e-learning materials.</p>
+                    </div>
+
+                    <div class="products-grid" style="margin-bottom: 3rem;">
+                        <!-- Case Study 1 -->
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">📊</div>
+                                <h3>Insurance Software Implementation</h3>
+                                <p>Acturis Platform Project Example</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;"><strong>For:</strong> Business Analysts, Project Managers, Implementation Consultants</p>
+                                <p style="color: var(--text-dark); margin-bottom: 1.5rem;">Complete case study of a full Acturis implementation across eight core workstreams, plus 61-slide e-learning course on Implementation Fundamentals.</p>
+                                <div class="services-list">
+                                    <h5>Includes:</h5>
+                                    <ul>
+                                        <li>Complete written case study</li>
+                                        <li>Real implementation challenges & solutions</li>
+                                        <li>61-slide e-learning course</li>
+                                        <li>Delivery frameworks & best practices</li>
+                                        <li>Instant PDF download</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Premium case study + course</p>
+                                    <p class="price-highlight">£32.40</p>
+                                </div>
+                                <a href="https://www.etsy.com/uk/listing/4510245462/insurance-software-implementation-case" target="_blank" class="btn-primary product-button" style="display: block; text-align: center; width: 100%;">Purchase on Etsy</a>
+                            </div>
+                        </div>
+
+                        <!-- Case Study 2 -->
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">⚠️</div>
+                                <h3>Operational Resilience FCA/PRA-Ready</h3>
+                                <p>Insurance Training Kit & Case Study</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;"><strong>For:</strong> Operational Resilience Leads, Auditors, Managers, Insurance Professionals</p>
+                                <p style="color: var(--text-dark); margin-bottom: 1.5rem;">Premium training kit designed for UK insurance market compliance. Build, embed and evidence a fully compliant Operational Resilience framework aligned to FCA & PRA requirements.</p>
+                                <div class="services-list">
+                                    <h5>Includes:</h5>
+                                    <ul>
+                                        <li>10-module training course</li>
+                                        <li>Real-world case study</li>
+                                        <li>FCA & PRA compliance framework</li>
+                                        <li>IBS identification guide</li>
+                                        <li>Board self-assessment toolkit</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Premium training kit</p>
+                                    <p class="price-highlight">£54.00</p>
+                                </div>
+                                <a href="https://www.etsy.com/uk/listing/4512232798/operational-resilience-fcapra-ready" target="_blank" class="btn-primary product-button" style="display: block; text-align: center; width: 100%;">Purchase on Etsy</a>
+                            </div>
+                        </div>
+
+                        <!-- Case Study 3 - Placeholder -->
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">🎯</div>
+                                <h3>Coming Soon</h3>
+                                <p>Additional case study</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Detailed case studies covering specific industry challenges, implementation methodologies, and proven frameworks for operational excellence.</p>
+                                <div class="services-list">
+                                    <h5>What You'll Learn:</h5>
+                                    <ul>
+                                        <li>Real transformation strategies</li>
+                                        <li>Implementation roadmaps</li>
+                                        <li>Risk mitigation approaches</li>
+                                        <li>Change management frameworks</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Pricing varies</p>
+                                    <p class="price-highlight">Coming Soon</p>
+                                </div>
+                                <a href="https://www.etsy.com/uk/shop/CaseStudyLibrary" target="_blank" class="btn-primary product-button" style="display: block; text-align: center; width: 100%;">View Shop</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--light-bg); padding: 3rem; border-radius: 8px; text-align: center;">
+                        <h3 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.5rem;">Browse All Case Studies</h3>
+                        <p style="color: var(--text-light); margin-bottom: 2rem; font-size: 1.05rem;">Visit our complete case studies shop on Etsy for all available resources, pricing options, and bundle deals.</p>
+                        <a href="https://www.etsy.com/uk/shop/CaseStudyLibrary" target="_blank" class="btn-primary" style="padding: 1.2rem 2.5rem; font-size: 1.05rem; display: inline-block;">View All in Shop →</a>
+                    </div>
+                </div>
+
+                <!-- COURSES TAB -->
+                <div id="courses-tab" class="tab-content" style="display: none;">
+                    <div style="margin-bottom: 3rem; padding: 2rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--teal);">
+                        <h3 style="color: var(--navy); margin-bottom: 1rem; font-size: 1.5rem;">Professional Development Courses</h3>
+                        <p style="color: var(--text-dark); line-height: 1.8; font-size: 1.05rem;">Advance your skills with expert-led online courses. Each course is designed to build capability in operational excellence, process improvement, and strategic business analysis.</p>
+                    </div>
+
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">⚫</div>
+                                <h3>Lean Six Sigma Black Belt</h3>
+                                <p>Advanced process improvement certification</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Comprehensive program for professionals leading enterprise-wide transformation and process improvement initiatives. Master advanced statistical analysis and organizational change.</p>
+                                <div class="services-list">
+                                    <h5>Course Includes:</h5>
+                                    <ul>
+                                        <li>Advanced DMAIC methodology</li>
+                                        <li>Statistical analysis & tools</li>
+                                        <li>Project leadership</li>
+                                        <li>Change management</li>
+                                        <li>Certification exam</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Investment in excellence</p>
+                                    <p class="price-highlight">Contact for Pricing</p>
+                                </div>
+                                <button class="btn-primary product-button" onclick="alert('Course link coming soon. Contact us for enrollment details.')" style="width: 100%;">Enroll Now</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">🟢</div>
+                                <h3>Lean Six Sigma Green Belt</h3>
+                                <p>Intermediate process improvement certification</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Ideal for managers and team leads who want to drive process improvements and lead cross-functional improvement projects within their departments.</p>
+                                <div class="services-list">
+                                    <h5>Course Includes:</h5>
+                                    <ul>
+                                        <li>Core DMAIC tools</li>
+                                        <li>Process mapping & analysis</li>
+                                        <li>Quality management fundamentals</li>
+                                        <li>Team facilitation</li>
+                                        <li>Certification exam</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Investment in excellence</p>
+                                    <p class="price-highlight">Contact for Pricing</p>
+                                </div>
+                                <button class="btn-primary product-button" onclick="alert('Course link coming soon. Contact us for enrollment details.')" style="width: 100%;">Enroll Now</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">📈</div>
+                                <h3>Operational Excellence</h3>
+                                <p>Build high-performing operations</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Comprehensive program covering the principles and practices of operational excellence, from process design to continuous improvement culture.</p>
+                                <div class="services-list">
+                                    <h5>Course Includes:</h5>
+                                    <ul>
+                                        <li>Operational excellence principles</li>
+                                        <li>Process optimization</li>
+                                        <li>Performance metrics & KPIs</li>
+                                        <li>Sustainability & culture</li>
+                                        <li>Implementation roadmap</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Investment in excellence</p>
+                                    <p class="price-highlight">Contact for Pricing</p>
+                                </div>
+                                <button class="btn-primary product-button" onclick="alert('Course link coming soon. Contact us for enrollment details.')" style="width: 100%;">Enroll Now</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-icon">🎯</div>
+                                <h3>Strategic Skills for Business Analysts</h3>
+                                <p>Advanced business analysis & strategy</p>
+                            </div>
+                            <div class="product-body">
+                                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Elevate your business analyst capabilities with strategic thinking, enterprise analysis, and stakeholder management skills for organizational transformation.</p>
+                                <div class="services-list">
+                                    <h5>Course Includes:</h5>
+                                    <ul>
+                                        <li>Strategic business analysis</li>
+                                        <li>Enterprise architecture</li>
+                                        <li>Stakeholder engagement</li>
+                                        <li>Requirements management</li>
+                                        <li>Change impact analysis</li>
+                                    </ul>
+                                </div>
+                                <div class="product-pricing">
+                                    <p>Investment in excellence</p>
+                                    <p class="price-highlight">Contact for Pricing</p>
+                                </div>
+                                <button class="btn-primary product-button" onclick="alert('Course link coming soon. Contact us for enrollment details.')" style="width: 100%;">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-section" style="margin-top: 3rem;">
+                        <h3>Ready to Invest in Professional Growth?</h3>
+                        <p>Enhance your skills, advance your career, and drive transformation in your organization.</p>
+                        <button class="btn-primary" onclick="navigateTo('contact')" style="background: var(--white); color: var(--navy);">Get Course Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            function switchTab(tabName) {
+                // Hide all tabs
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.style.display = 'none';
+                });
+                
+                // Show selected tab
+                document.getElementById(tabName).style.display = 'block';
+                
+                // Update button styling
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.style.color = 'var(--text-light)';
+                    btn.style.borderBottom = 'none';
+                    btn.style.marginBottom = '0';
+                });
+                
+                event.target.style.color = 'var(--navy)';
+                event.target.style.borderBottom = '3px solid var(--teal)';
+                event.target.style.marginBottom = '-2px';
+            }
+        </script>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About Quality Management Solutions</h2>
+                    <p>Your partner in enterprise transformation and operational excellence</p>
+                </div>
+
+                <div style="max-width: 900px; margin: 0 auto 3rem;">
+                    <div style="background: var(--light-bg); padding: 3rem; border-radius: 8px;">
+                        <h3 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.8rem;">Who We Are</h3>
+                        <p style="color: var(--text-dark); line-height: 1.9; font-size: 1.05rem; margin-bottom: 1.5rem;">Quality Management Solutions specializes in helping medium-sized enterprises and corporate organizations achieve operational excellence through expert consulting, professional development, and strategic transformation initiatives.</p>
+                        <p style="color: var(--text-dark); line-height: 1.9; font-size: 1.05rem;">With <strong>20+ years of experience</strong> across insurance, banking, financial services, and other complex industries, we bring proven methodologies and practical expertise to every engagement. We've led transformation initiatives for leading organizations, managed operational excellence programs, and guided businesses through significant structural changes and mergers & acquisitions.</p>
+                    </div>
+                </div>
+
+                <div class="products-grid" style="margin-bottom: 3rem;">
+                    <div style="background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                        <h4 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.3rem;">🏆 Our Commitment</h4>
+                        <p style="color: var(--text-light); line-height: 1.8;">We're committed to delivering practical, implementable solutions that drive measurable business outcomes. We work as true partners with our clients, building internal capability to ensure sustainable change.</p>
+                    </div>
+                    <div style="background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                        <h4 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.3rem;">🌍 Industries Served</h4>
+                        <p style="color: var(--text-light); line-height: 1.8;"><strong>Insurance</strong> • <strong>Banking</strong> • <strong>Financial Services</strong> • <strong>Telecoms</strong> • <strong>Technology</strong></p>
+                    </div>
+                    <div style="background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                        <h4 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.3rem;">✓ Our Expertise</h4>
+                        <p style="color: var(--text-light); line-height: 1.8;">Operational transformation, process improvement, change management, strategic planning, mergers & acquisitions, and talent development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get Started</h2>
+                    <p>Let's discuss how we can help transform your business</p>
+                </div>
+
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="background: var(--white); padding: 3rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                        <h3 style="color: var(--navy); margin-bottom: 1rem; text-align: center; font-size: 1.6rem;">Contact Quality Management Solutions</h3>
+
+                        <div style="margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-light);">
+                            <h4 style="color: var(--teal); margin-bottom: 1rem;">📧 Email</h4>
+                            <a href="mailto:info@qms-ltd.com" style="color: var(--navy); text-decoration: none; font-size: 1.1rem; font-weight: 600;">info@qms-ltd.com</a>
+                            <p style="color: var(--text-light); margin-top: 0.5rem;">For inquiries about consultancy services and course enrollment</p>
+                        </div>
+
+                        <div style="margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-light);">
+                            <h4 style="color: var(--teal); margin-bottom: 1rem;">📞 Phone</h4>
+                            <a href="tel:01273241608" style="color: var(--navy); text-decoration: none; font-size: 1.1rem; font-weight: 600;">01273 241608</a>
+                            <p style="color: var(--text-light); margin-top: 0.5rem;">Call to discuss your transformation needs</p>
+                        </div>
+
+                        <div style="background: var(--light-bg); padding: 2rem; border-radius: 6px; text-align: center;">
+                            <h4 style="color: var(--navy); margin-bottom: 1rem;">🗓️ Schedule a Consultation</h4>
+                            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Book a time that works for you to discuss your business transformation needs.</p>
+                            <a href="https://calendly.com/carolina1-rye" target="_blank" class="btn-primary">Book Your Session</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>QMS</h4>
+                <p><strong>Quality Management Solutions</strong></p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Enterprise Transformation & Operational Excellence</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a onclick="navigateTo('home')">Home</a>
+                <a onclick="navigateTo('consultancy')">Consultancy</a>
+                <a onclick="navigateTo('elearning')">E-Learning</a>
+                <a onclick="navigateTo('about')">About</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@qms-ltd.com</p>
+                <p>Phone: 01273 241608</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Quality Management Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const navMap = {
+                'home': 0,
+                'consultancy': 1,
+                'elearning': 2,
+                'about': 3
+            };
+            
+            if (navMap[pageId] !== undefined) {
+                document.querySelectorAll('.nav-links a')[navMap[pageId]].classList.add('active');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
